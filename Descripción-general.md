@@ -39,31 +39,6 @@ La solución propuesta es una aplicación en consola desarrollada en Java, con p
 
 DIAGRAMA DE ARQUITECTURA
 
-                         ┌──────────────────────────┐
-                         │        Usuario / Admin   │
-                         │     (Interfaz Consola)   │
-                         └───────────────┬──────────┘
-                                         │
-                                         │ Entrada / salida
-                                         ▼
-                         ┌─────────────────────────────────┐
-                         │       Aplicación Java           │
-                         │         (bazar-stands)           │
-                         └───────────────┬─────────────────┘
-                                         │
- ┌─────────────────────────────┬─────────┼───────────┬───────────────────────────┐
- ▼                             ▼         ▼           ▼                           ▼
-┌──────────────────┐    ┌────────────────┐   ┌────────────────┐     ┌──────────────────┐
-│       ui         │    │    service     │   │     domain      │     │   persistence    │
-│------------------│    │----------------│   │-----------------│     │------------------│
-│ ConsolaMenu      │    │ VendedorService│   │ Vendedor        │     │ CSVRepository    │
-│ Main (arranque)  │    │ StandService   │   │ Stand           │     │ (lectura/escrit.)│
-│                  │    │ ReservacionSvc │   │ Reservacion     │     └─────────┬────────┘
-└──────────────────┘    │ PagoService    │   │ Pago            │               │
-                        │ ReporteService │   └─────────────────┘               │
-                        └──────────┬─────┘                                     ▼
-                                   │                                     ┌──────────────┐
-                                   │   usa                               │ Archivos CSV │
-                                   └────────────────────────────────────►│  /db/*.csv   │
-                                                                         └──────────────┘
+
+![alt](https://github.com/Izu22Tec/bazar-stands/blob/master/Dibujo%2019.png)
 
